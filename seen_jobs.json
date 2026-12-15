@@ -41314,6 +41314,8 @@
   "role:sep:software engineer:usa",
   "role:sephora com:artificial intelligence distribution analyst",
   "role:sephora com:artificial intelligence distribution analyst:usa",
+  "role:sephora com:ecommerce engineer",
+  "role:sephora com:ecommerce engineer:usa",
   "role:sephora:artificial intelligence automation wms dc systems",
   "role:sephora:artificial intelligence automation wms dc systems:usa",
   "role:sephora:artificial intelligence distribution analyst",
@@ -82021,6 +82023,7 @@
   "url:go.vansh.nyc/20s?s=y",
   "url:go.vansh.nyc/216?s=y",
   "url:go.vansh.nyc/21i?s=y",
+  "url:go.vansh.nyc/21k?s=y",
   "url:go.vansh.nyc/32?s=y",
   "url:go.vansh.nyc/33?s=y",
   "url:go.vansh.nyc/38",
@@ -98920,5 +98923,6 @@
   "vansh:onepot:Research Intern, Machine Learning:https://go.vansh.nyc/1cp?s=y",
   "vansh:onsemi:Manufacturing AI Intern:https://go.vansh.nyc/9k",
   "vansh:sephora.com:AI & Distribution Analytics Intern:",
+  "vansh:sephora.com:eCommerce Engineering Intern:https://go.vansh.nyc/21k?s=y",
   "vansh:stealth-startup-community:Embedded Firmware and Controls Engineer Intern:https://go.vansh.nyc/X4?s=y"
 ]

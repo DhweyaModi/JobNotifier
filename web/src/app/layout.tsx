@@ -15,8 +15,9 @@ export const metadata: Metadata = {
   title: "JobNotifier — Tech & AI Internship Tracker",
   description: "Live tech internships and new grad jobs across Canada and USA with instant notifications and application tracking.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    // favicon.ico is picked up from src/app automatically
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png",
   },
 };
 

@@ -181,7 +181,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {/* Save Preferences Button */}
           <button
             onClick={handleSavePreferences}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 text-primary-deep hover:bg-primary hover:text-white font-mono text-xs font-bold bg-transparent transition cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-primary/40 text-primary-deep hover:bg-primary hover:text-white font-mono text-sm font-bold bg-transparent transition cursor-pointer"
             title="Save your current filter setup"
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 sortBy: e.target.value as "newest" | "company" | "title",
               }))
             }
-            className="bg-surface border border-line hover:border-primary/40 text-ink px-4 py-2.5 rounded-full font-mono text-xs font-semibold cursor-pointer outline-none transition"
+            className="bg-surface border border-line hover:border-primary/40 text-ink px-4 py-2.5 rounded-full font-mono text-sm font-semibold cursor-pointer outline-none transition"
           >
             <option value="newest" className="bg-surface text-ink">Sort: Newest First</option>
             <option value="company" className="bg-surface text-ink">Sort: Company (A-Z)</option>
@@ -207,9 +207,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {/* Pipeline Dropdown */}
           <button
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono font-bold border transition cursor-pointer ${
+            className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-mono font-bold border transition cursor-pointer ${
               showAdvanced
-                ? "bg-ink text-white border-transparent "
+                ? "bg-apricot-tint text-primary-deep border-transparent "
                 : "bg-surface border-line hover:border-primary/40 text-ink-soft"
             }`}
           >
@@ -241,9 +241,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     jobType: tier.id as "all" | "internship" | "newgrad",
                   }))
                 }
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-mono font-bold transition cursor-pointer ${
                   isSelected
-                    ? "bg-ink text-white border border-ink"
+                    ? "bg-apricot-tint text-primary-deep border border-primary/60"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -272,9 +272,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                     workType: type.id as "all" | "remote" | "hybrid" | "onsite",
                   }))
                 }
-                className={`px-3 py-1 rounded-full text-xs font-mono transition cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-sm font-mono transition cursor-pointer ${
                   isSelected
-                    ? "bg-ink text-white font-bold ring-2 ring-ink/10 shadow-sm"
+                    ? "bg-apricot-tint text-primary-deep font-bold ring-2 ring-primary/10 shadow-sm"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -290,9 +290,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         {/* All Regions Pill */}
         <button
           onClick={() => setFilters((prev) => ({ ...prev, countries: [] }))}
-          className={`px-4 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+          className={`px-4 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
             filters.countries.length === 0
-              ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 "
+              ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 "
               : "bg-surface border border-line text-muted hover:text-ink hover:border-primary/40"
           }`}
         >
@@ -306,9 +306,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               key={c.id}
               onClick={() => toggleCountry(c.id)}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
                 isSelected
-                  ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 "
+                  ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 "
                   : "bg-surface border border-line text-muted hover:text-ink hover:border-primary/40"
               }`}
             >
@@ -321,16 +321,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
       {/* 3. Role Filter Pills */}
       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-        <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted mr-1.5">
+        <span className="text-sm font-mono font-bold uppercase tracking-wider text-muted mr-1.5">
           Roles:
         </span>
 
         {/* All Roles */}
         <button
           onClick={() => setFilters((prev) => ({ ...prev, roles: [] }))}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+          className={`px-3.5 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
             filters.roles.length === 0
-              ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 "
+              ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 "
               : "bg-surface border border-line text-muted hover:text-ink hover:border-primary/40"
           }`}
         >
@@ -344,9 +344,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               key={role}
               onClick={() => toggleRole(role)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
                 isSelected
-                  ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 "
+                  ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 "
                   : "bg-surface border border-line text-muted hover:text-ink hover:border-primary/40"
               }`}
             >
@@ -359,15 +359,15 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* 4. Collapsible Pipeline Stages */}
       {showAdvanced && (
         <div className="pt-3 border-t border-line space-y-2 animate-in fade-in duration-150">
-          <label className="text-xs font-mono font-bold uppercase tracking-wider text-muted">
+          <label className="text-sm font-mono font-bold uppercase tracking-wider text-muted">
             Pipeline Stage Filter:
           </label>
           <div className="flex flex-wrap gap-1.5">
             <button
               onClick={() => setFilters((prev) => ({ ...prev, statuses: [] }))}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
                 filters.statuses.length === 0
-                  ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 shadow-sm"
+                  ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 shadow-sm"
                   : "bg-surface border border-line text-muted hover:text-ink"
               }`}
             >
@@ -379,9 +379,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 <button
                   key={st.id}
                   onClick={() => toggleStatus(st.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-sm font-mono transition cursor-pointer ${
                     isSelected
-                      ? "bg-ink text-white font-bold border-2 border-ink ring-2 ring-ink/10 shadow-sm"
+                      ? "bg-apricot-tint text-primary-deep font-bold border-2 border-primary/60 ring-2 ring-primary/10 shadow-sm"
                       : "bg-surface border border-line text-muted hover:text-ink"
                   }`}
                 >
@@ -394,7 +394,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       )}
 
       {/* 5. Active Filters & Count */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-muted text-sm font-body">
             Showing <strong className="text-ink font-mono text-base font-bold">{totalResults}</strong> listings
@@ -404,7 +404,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {filters.countries.map((c) => (
             <span
               key={c}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary-deep border border-primary/40 font-mono text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apricot-tint text-primary-deep border border-primary/40 font-mono text-sm"
             >
               <span>{c.toUpperCase()}</span>
               <button
@@ -419,7 +419,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {filters.roles.map((r) => (
             <span
               key={r}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary-deep border border-primary/40 font-mono text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apricot-tint text-primary-deep border border-primary/40 font-mono text-sm"
             >
               <span>{r}</span>
               <button
@@ -434,7 +434,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {filters.workType !== "all" && (
             <span
               key={filters.workType}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary-deep border border-primary/40 font-mono text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apricot-tint text-primary-deep border border-primary/40 font-mono text-sm"
             >
               <span>{filters.workType.toUpperCase()}</span>
               <button
@@ -451,7 +451,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {filters.statuses.map((st) => (
             <span
               key={st}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint text-primary-deep border border-primary/40 font-mono text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-apricot-tint text-primary-deep border border-primary/40 font-mono text-sm"
             >
               <span>{st}</span>
               <button
@@ -467,7 +467,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         {activeCount > 0 && (
           <button
             onClick={clearAllFilters}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-xs font-bold text-muted hover:text-ink bg-surface hover:bg-lavender/60 border border-line transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-sm font-bold text-muted hover:text-ink bg-surface hover:bg-lavender/60 border border-line transition cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset filters ({activeCount})</span>

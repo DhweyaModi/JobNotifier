@@ -37,7 +37,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
         onClick={() => handleCardClick("all")}
         className={`glass-panel glass-panel-hover p-6 rounded-2xl text-left transition-all cursor-pointer relative ${
           isAllSelected
-            ? "border-2 border-ink ring-2 ring-ink/10 bg-primary-tint"
+            ? "border-2 border-primary/60 ring-2 ring-primary/10 bg-primary-tint"
             : "border border-line hover:border-line-strong"
         }`}
       >
@@ -48,7 +48,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
           <span
             className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold transition ${
               isAllSelected
-                ? "bg-ink text-white shadow-sm"
+                ? "bg-apricot-tint text-primary-deep shadow-sm"
                 : "text-muted bg-surface"
             }`}
           >
@@ -107,7 +107,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
         onClick={() => handleCardClick("usa")}
         className={`glass-panel glass-panel-hover p-6 rounded-2xl text-left transition-all cursor-pointer relative ${
           isUsaSelected
-            ? "border-2 border-ink ring-2 ring-ink/10 bg-primary-tint"
+            ? "border-2 border-primary/60 ring-2 ring-primary/10 bg-primary-tint"
             : "border border-line hover:border-line-strong"
         }`}
       >
@@ -118,7 +118,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
           <span
             className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold transition ${
               isUsaSelected
-                ? "bg-ink text-white shadow-sm"
+                ? "bg-apricot-tint text-primary-deep shadow-sm"
                 : "text-muted bg-surface"
             }`}
           >
@@ -143,7 +143,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
         onClick={() => handleCardClick("both")}
         className={`glass-panel glass-panel-hover p-6 rounded-2xl text-left transition-all cursor-pointer relative ${
           isBothSelected
-            ? "border-2 border-ink ring-2 ring-ink/10 bg-primary-tint"
+            ? "border-2 border-primary/60 ring-2 ring-primary/10 bg-primary-tint"
             : "border border-line hover:border-line-strong"
         }`}
       >
@@ -154,7 +154,7 @@ export const StatsBanner: React.FC<StatsBannerProps> = ({
           <span
             className={`text-xs font-mono px-2 py-0.5 rounded-full font-bold transition ${
               isBothSelected
-                ? "bg-ink text-white shadow-sm"
+                ? "bg-apricot-tint text-primary-deep shadow-sm"
                 : "text-muted bg-surface"
             }`}
           >

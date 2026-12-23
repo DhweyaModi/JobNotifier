@@ -45,35 +45,32 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
 
   return (
     <div className="relative space-y-20 py-6 md:py-12">
-      {/* 1. CENTERED HERO SECTION */}
-      <section className="relative overflow-hidden rounded-[32px] pt-6 pb-12">
+      {/* 1. CENTERED HERO SECTION: warm alabaster & apricot glow centered behind the bell */}
+      <section
+        className="relative overflow-hidden rounded-[32px] pt-6 pb-12 bg-white"
+        style={{ backgroundImage: "radial-gradient(circle at 50% 35%, #FFF7ED 0%, #FAF9F7 55%, #FFFFFF 100%)" }}
+      >
         {/* Layer 2: Tactile Noise Overlay */}
         <div className="absolute inset-0 noise-overlay opacity-30 pointer-events-none" />
 
         {/* Layer 4: Precision Grid Overlay */}
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 
-        {/* Layer 3: Linear Multi-Layer Animated Ambient Light Blobs */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-rose/70 rounded-full blur-[150px] pointer-events-none animate-blob-float" />
-        <div className="absolute top-32 -left-20 w-[600px] h-[600px] bg-rose/60 rounded-full blur-[130px] pointer-events-none animate-blob-float-reverse" />
-        <div className="absolute top-24 -right-10 w-[500px] h-[500px] bg-apricot/25 rounded-full blur-[110px] pointer-events-none animate-blob-float" />
-        <div className="absolute -bottom-20 left-1/3 w-[700px] h-[350px] bg-ochre/[0.06] rounded-full blur-[140px] pointer-events-none" />
-
         <div className="relative max-w-5xl mx-auto text-center space-y-8 px-4">
           {/* Centered Brand Icon Centerpiece */}
           <div className="relative flex items-center justify-center pt-2">
             {/* Ambient Orbital Rings */}
-            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border border-dashed border-primary/30 animate-spin-slow absolute pointer-events-none" />
-            <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-apricot/50 animate-spin-reverse absolute pointer-events-none" />
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full border border-dashed border-[#E5E0D8] animate-spin-slow absolute pointer-events-none" />
+            <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-dashed border-[#E5E0D8] animate-spin-reverse absolute pointer-events-none" />
 
-            <div className="relative z-10 animate-float p-5 sm:p-6 rounded-3xl bg-lavender/40 border border-line backdrop-blur-xl">
+            <div className="relative z-10 animate-float p-5 sm:p-6 rounded-3xl bg-white/80 border border-[#E5E0D8] backdrop-blur-xl">
               <AppLogo size="xl" showLivePulse={true} />
             </div>
           </div>
 
           {/* Centered Title: JobNotifier */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-primary/40 shadow-sm text-xs font-mono font-semibold text-apricot-text">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-[#E5E0D8] shadow-sm text-xs font-mono font-semibold text-apricot-text">
               <span className="w-2 h-2 rounded-full bg-ochre animate-yellow-pulse" />
               <span>Live Tech & AI Internship Radar</span>
             </div>

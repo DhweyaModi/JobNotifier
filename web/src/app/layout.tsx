@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
-// One rounded geometric family for headings, body and labels
-const outfit = Outfit({
-  variable: "--font-outfit",
+// One crisp grotesk family for headings, body and labels
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
@@ -29,7 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.variable} h-full antialiased`}
+      className={`${geist.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning

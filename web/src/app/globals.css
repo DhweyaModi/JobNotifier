@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Lavender surfaces with burnt sienna actions */
+/* Warm alabaster surfaces with burnt sienna actions */
 @theme {
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 
-  --color-canvas: #F4F3FA;        /* lavender alabaster */
+  --color-canvas: #FAF9F7;        /* warm alabaster */
   --color-surface: #FFFFFF;       /* crisp ivory */
   --color-lavender: #ECEAF6;      /* soft lavender, pill and tag fill */
-  --color-line: #E4E1EE;          /* lavender mist hairline */
-  --color-line-strong: #D3CFE2;
-  --color-ink: #1E1A2B;           /* deep plum charcoal */
-  --color-ink-soft: #3D3850;
-  --color-muted: #5F5A72;         /* dusky lavender gray */
+  --color-line: #E5E0D8;          /* warm sand hairline */
+  --color-line-strong: #D6CFC4;
+  --color-ink: #1C1917;           /* warm charcoal */
+  --color-ink-soft: #44403C;
+  --color-muted: #57534E;         /* stone gray */
 
   --color-primary: #C2410C;       /* burnt sienna */
   --color-primary-hover: #9A3412; /* deep rust */
@@ -35,22 +35,22 @@
   --color-warning-tint: #FEF3C7;
   --color-warning-text: #B45309;
 
-  --shadow-sm: 0 1px 2px rgba(30, 26, 43, 0.04), 0 4px 12px rgba(30, 26, 43, 0.04);
-  --shadow-md: 0 1px 2px rgba(30, 26, 43, 0.05), 0 12px 28px rgba(30, 26, 43, 0.07);
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 1px 2px rgba(28, 25, 23, 0.05), 0 12px 28px rgba(28, 25, 23, 0.07);
 }
 
 @layer base {
   body {
-    background-color: #F4F3FA;
+    background-color: #FAF9F7;
     background-image:
-      radial-gradient(ellipse at top, #FBFAFE 0%, #F4F3FA 55%, #EEECF7 100%),
-      linear-gradient(to right, rgba(30, 26, 43, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(30, 26, 43, 0.03) 1px, transparent 1px);
+      radial-gradient(ellipse at top, #FFFFFF 0%, #FAF9F7 55%, #F6F4F0 100%),
+      linear-gradient(to right, rgba(28, 25, 23, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 25, 23, 0.03) 1px, transparent 1px);
     background-size: 100% 100%, 64px 64px, 64px 64px;
     background-attachment: fixed;
-    color: #1E1A2B;
-    font-family: var(--font-outfit), system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-weight: 500;
+    color: #1C1917;
+    font-family: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 400;
     overflow-x: hidden;
     font-size: 15px;
     line-height: 1.55;
@@ -59,21 +59,21 @@
   }
 }
 
-/* Outfit everywhere: headings a touch tighter, labels slightly open */
+/* Geist everywhere: headings tighter, labels slightly open */
 .font-heading,
 .font-display {
-  font-family: var(--font-outfit), sans-serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-geist), sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-mono {
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-geist), sans-serif;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .font-body {
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-geist), sans-serif;
 }
 
 /* Linear Tactile Noise Texture */
@@ -86,8 +86,8 @@
 .bg-grid-pattern {
   background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(30, 26, 43, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 26, 43, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(28, 25, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.04) 1px, transparent 1px);
   mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
   -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
 }
@@ -97,8 +97,8 @@
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid #E4E1EE;
-  box-shadow: 0 1px 2px rgba(30, 26, 43, 0.04), 0 4px 14px rgba(30, 26, 43, 0.05);
+  border: 1px solid #E5E0D8;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 14px rgba(28, 25, 23, 0.05);
 }
 
 .glass-panel-hover {
@@ -106,9 +106,9 @@
 }
 
 .glass-panel-hover:hover {
-  border-color: #D3CFE2;
+  border-color: #D6CFC4;
   transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(30, 26, 43, 0.04), 0 14px 30px -10px rgba(30, 26, 43, 0.14);
+  box-shadow: 0 2px 4px rgba(28, 25, 23, 0.04), 0 14px 30px -10px rgba(28, 25, 23, 0.14);
 }
 
 /* Job card: sienna hairline on hover */
@@ -119,7 +119,7 @@
 .job-card-halo:hover {
   border-color: rgba(194, 65, 12, 0.45);
   transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(30, 26, 43, 0.04), 0 16px 32px -12px rgba(154, 52, 18, 0.22);
+  box-shadow: 0 2px 4px rgba(28, 25, 23, 0.04), 0 16px 32px -12px rgba(154, 52, 18, 0.22);
 }
 
 /* Burnt sienna pill (Join Slack, Explore) */
@@ -128,7 +128,7 @@
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 9999px;
-  box-shadow: 0 1px 2px rgba(30, 26, 43, 0.08), 0 6px 16px -8px rgba(154, 52, 18, 0.45);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08), 0 6px 16px -8px rgba(154, 52, 18, 0.45);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -156,7 +156,7 @@
 
 .btn-linear-primary,
 .btn-indigo-pill {
-  background: #1E1A2B;
+  background: #1C1917;
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 9999px;
@@ -165,7 +165,7 @@
 
 .btn-linear-primary:hover,
 .btn-indigo-pill:hover {
-  background: #3D3850;
+  background: #44403C;
 }
 
 .btn-purple-pill:active,
@@ -245,9 +245,9 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #ECE9F4 25%,
-    #F6F5FB 50%,
-    #ECE9F4 75%
+    #F0EDE8 25%,
+    #F8F6F3 50%,
+    #F0EDE8 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
@@ -280,9 +280,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D3CFE2;
+  background: #D6CFC4;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9C96B4;
+  background: #A8A29E;
 }

@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-line px-4 lg:px-8 py-3.5">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center justify-between">
             <button
@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="md:hidden flex items-center justify-center p-2.5 rounded-full bg-surface border border-line text-primary hover:text-ink transition disabled:opacity-50"
+              className="lg:hidden flex items-center justify-center p-2.5 rounded-full bg-surface border border-line text-primary hover:text-ink transition disabled:opacity-50"
               title="Refresh jobs"
             >
               <RefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-primary" : ""}`} />
@@ -86,12 +86,12 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Navigation & Actions */}
-          <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-4">
+          <div className="flex items-center justify-between lg:justify-end gap-3 sm:gap-4">
             {/* Tabs */}
             <nav className="flex items-center gap-1 bg-lavender/40 p-1.5 rounded-full border border-line backdrop-blur-md">
               <button
                 onClick={() => setActiveTab("home")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   activeTab === "home"
                     ? "bg-primary-tint text-ink border border-line"
                     : "text-muted hover:text-ink"
@@ -102,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab("feed")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   activeTab === "feed"
                     ? "bg-primary-tint text-ink border border-line"
                     : "text-muted hover:text-ink"
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setActiveTab("tracker")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   activeTab === "tracker"
                     ? "bg-primary-tint text-ink border border-line"
                     : "text-muted hover:text-ink"

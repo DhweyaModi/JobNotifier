@@ -73,17 +73,17 @@ export const JobCard: React.FC<JobCardProps> = ({
   const getStatusColor = (status?: ApplicationStatus) => {
     switch (status) {
       case "APPLIED":
-        return "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+        return "bg-sage-tint text-sage-text border border-sage";
       case "INTERVIEWING":
-        return "bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        return "bg-apricot-tint text-apricot-text border border-apricot/70";
       case "OFFER":
-        return "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+        return "bg-sage-tint text-sage-text border border-sage";
       case "REJECTED":
-        return "bg-rose-500/15 text-rose-400 border border-rose-500/30";
+        return "bg-blush-tint text-blush-text border border-blush";
       case "SAVED":
-        return "bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        return "bg-apricot-tint text-apricot-text border border-apricot/70";
       default:
-        return "bg-white/5 text-slate-400 border border-white/10";
+        return "bg-surface text-muted border border-line";
     }
   };
 
@@ -111,12 +111,12 @@ export const JobCard: React.FC<JobCardProps> = ({
         <div className="flex items-start justify-between gap-3 mb-3.5">
           <div className="flex items-center gap-3">
             {/* Avatar */}
-            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-white font-display font-bold text-base shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink font-display font-bold text-base shrink-0 shadow-sm">
               {job.company.charAt(0).toUpperCase()}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="font-display text-[15px] font-bold text-white line-clamp-1">
+                <h4 className="font-display text-[15px] font-bold text-ink line-clamp-1">
                   {job.company}
                 </h4>
                 {/* 16px Flag */}
@@ -124,16 +124,16 @@ export const JobCard: React.FC<JobCardProps> = ({
                   {getCountryFlag(job.country)}
                 </span>
                 {isNewGrad ? (
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shrink-0 shadow-[0_0_10px_rgba(79,70,229,0.2)]">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-primary-tint text-primary-deep border border-primary/40 shrink-0 ">
                     🚀 New Grad
                   </span>
                 ) : (
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-primary-tint text-primary-deep border border-primary/40 shrink-0">
                     🎓 Intern
                   </span>
                 )}
                 {isHighTech && (
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-apricot-tint text-apricot-text border border-apricot shrink-0 ">
                     High Tech
                   </span>
                 )}
@@ -145,30 +145,30 @@ export const JobCard: React.FC<JobCardProps> = ({
             onClick={() => onToggleBookmark(job.id)}
             className={`p-2 rounded-full transition cursor-pointer border ${
               isBookmarked
-                ? "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_12px_rgba(245,158,11,0.35)]"
-                : "bg-white/5 text-slate-400 hover:text-white border-white/10"
+                ? "bg-apricot-tint text-apricot-text border-apricot "
+                : "bg-surface text-muted hover:text-ink border-line"
             }`}
             title={isBookmarked ? "Remove Bookmark" : "Save Job"}
           >
-            <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-amber-400" : ""}`} />
+            <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-ochre" : ""}`} />
           </button>
         </div>
 
         {/* Space Grotesk Bold Job Title */}
-        <h3 className="font-display text-[17px] font-bold text-white mb-2 leading-snug line-clamp-2">
+        <h3 className="font-display text-[17px] font-bold text-ink mb-2 leading-snug line-clamp-2">
           {job.title}
         </h3>
 
         {/* Location & Timestamp with JetBrains Mono */}
         <div className="flex items-center justify-between gap-2 mb-4">
-          <span className="text-sm text-slate-400 flex items-center gap-1.5 line-clamp-1 font-body">
-            <MapPin className="w-4 h-4 text-slate-500 shrink-0" />
+          <span className="text-sm text-muted flex items-center gap-1.5 line-clamp-1 font-body">
+            <MapPin className="w-4 h-4 text-muted shrink-0" />
             <span>{job.location || "Location Not Specified"}</span>
           </span>
 
           <span
             suppressHydrationWarning
-            className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/25 shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-apricot-text bg-apricot-tint px-2.5 py-0.5 rounded-full border border-apricot/70 shrink-0"
             title={`Scraped: ${job.scrapedAt || job.createdAt || exactScrapedTime}`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export const JobCard: React.FC<JobCardProps> = ({
       </div>
 
       {/* Footer Controls: Status Dropdown & Purple Apply CTA */}
-      <div className="pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+      <div className="pt-3.5 border-t border-line flex items-center justify-between gap-3">
         {/* Status Dropdown */}
         <div className="relative">
           <select
@@ -190,12 +190,12 @@ export const JobCard: React.FC<JobCardProps> = ({
               job.applicationStatus
             )}`}
           >
-            <option value="NONE" className="bg-[#0B1120] text-slate-300">Status: Unsaved</option>
-            <option value="SAVED" className="bg-[#0B1120] text-amber-300">Status: Saved</option>
-            <option value="APPLIED" className="bg-[#0B1120] text-emerald-300">Status: Applied</option>
-            <option value="INTERVIEWING" className="bg-[#0B1120] text-amber-300">Status: Interviewing</option>
-            <option value="OFFER" className="bg-[#0B1120] text-emerald-300">Status: Offer 🎉</option>
-            <option value="REJECTED" className="bg-[#0B1120] text-rose-300">Status: Rejected</option>
+            <option value="NONE" className="bg-surface text-ink-soft">Status: Unsaved</option>
+            <option value="SAVED" className="bg-surface text-apricot-text">Status: Saved</option>
+            <option value="APPLIED" className="bg-surface text-sage-text">Status: Applied</option>
+            <option value="INTERVIEWING" className="bg-surface text-apricot-text">Status: Interviewing</option>
+            <option value="OFFER" className="bg-surface text-sage-text">Status: Offer 🎉</option>
+            <option value="REJECTED" className="bg-surface text-blush-text">Status: Rejected</option>
           </select>
         </div>
 
@@ -211,7 +211,7 @@ export const JobCard: React.FC<JobCardProps> = ({
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         ) : (
-          <span className="text-xs text-slate-500 italic px-2 py-1 font-mono">No direct link</span>
+          <span className="text-xs text-muted italic px-2 py-1 font-mono">No direct link</span>
         )}
       </div>
     </div>

@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#050506]/85 backdrop-blur-xl border-b border-white/[0.06] px-4 lg:px-8 py-3.5">
+      <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-line px-4 lg:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center justify-between">
@@ -63,12 +63,12 @@ export const Header: React.FC<HeaderProps> = ({
               <AppLogo size="md" showLivePulse={false} />
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="font-heading text-xl font-bold tracking-tight text-[#EDEDEF] group-hover:text-[#FFD600] transition">
+                  <h1 className="font-heading text-xl font-bold tracking-tight text-ink group-hover:text-primary transition">
                     JobNotifier
                   </h1>
-                  <span className="w-2 h-2 rounded-full bg-[#F7931A] animate-yellow-pulse" title="Live sync" />
+                  <span className="w-2 h-2 rounded-full bg-ochre animate-yellow-pulse" title="Live sync" />
                 </div>
-                <p className="text-xs font-mono text-[#8A8F98] tracking-wide">
+                <p className="text-xs font-mono text-muted tracking-wide">
                   Live Tech & AI Internships
                 </p>
               </div>
@@ -78,23 +78,23 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="md:hidden flex items-center justify-center p-2.5 rounded-full bg-white/5 border border-white/[0.08] text-sky-400 hover:text-white transition disabled:opacity-50"
+              className="md:hidden flex items-center justify-center p-2.5 rounded-full bg-surface border border-line text-primary hover:text-ink transition disabled:opacity-50"
               title="Refresh jobs"
             >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-sky-400" : ""}`} />
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-primary" : ""}`} />
             </button>
           </div>
 
           {/* Navigation & Actions */}
           <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-4">
             {/* Tabs */}
-            <nav className="flex items-center gap-1 bg-[#0a0a0c]/90 p-1.5 rounded-full border border-white/[0.06] backdrop-blur-md">
+            <nav className="flex items-center gap-1 bg-lavender/40 p-1.5 rounded-full border border-line backdrop-blur-md">
               <button
                 onClick={() => setActiveTab("home")}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
                   activeTab === "home"
-                    ? "bg-white/[0.08] text-[#EDEDEF] shadow-inner border border-white/10"
-                    : "text-[#8A8F98] hover:text-[#EDEDEF]"
+                    ? "bg-primary-tint text-ink border border-line"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 <span>Overview</span>
@@ -104,14 +104,14 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setActiveTab("feed")}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
                   activeTab === "feed"
-                    ? "bg-white/[0.08] text-[#EDEDEF] shadow-inner border border-white/10"
-                    : "text-[#8A8F98] hover:text-[#EDEDEF]"
+                    ? "bg-primary-tint text-ink border border-line"
+                    : "text-muted hover:text-ink"
                 }`}
               >
-                <LayoutDashboard className="w-3.5 h-3.5 text-indigo-400" />
+                <LayoutDashboard className="w-3.5 h-3.5 text-primary" />
                 <span>Live Scraper</span>
                 {totalJobs > 0 && (
-                  <span className="ml-0.5 text-xs font-mono font-bold px-2 py-0.5 bg-[#5E6AD2] text-white rounded-full shadow-[0_0_12px_rgba(94,106,210,0.45)]">
+                  <span className="ml-0.5 text-xs font-mono font-bold px-2 py-0.5 bg-primary text-white rounded-full ">
                     {totalJobs}
                   </span>
                 )}
@@ -121,15 +121,15 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setActiveTab("tracker")}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer ${
                   activeTab === "tracker"
-                    ? "bg-white/[0.08] text-[#EDEDEF] shadow-inner border border-white/10"
-                    : "text-[#8A8F98] hover:text-[#EDEDEF]"
+                    ? "bg-primary-tint text-ink border border-line"
+                    : "text-muted hover:text-ink"
                 }`}
               >
-                <CheckSquare className="w-3.5 h-3.5 text-sky-400" />
+                <CheckSquare className="w-3.5 h-3.5 text-primary" />
                 <span className="hidden sm:inline">Applications</span>
                 <span className="sm:hidden">Saved</span>
                 {trackedCount > 0 && (
-                  <span className="ml-0.5 text-xs font-mono font-bold px-2 py-0.5 bg-sky-500/20 text-sky-400 border border-sky-500/30 rounded-full">
+                  <span className="ml-0.5 text-xs font-mono font-bold px-2 py-0.5 bg-primary-tint text-primary border border-primary/40 rounded-full">
                     {trackedCount}
                   </span>
                 )}
@@ -149,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-white/5 border border-white/10 hover:border-amber-500/40 transition cursor-pointer"
+                  className="flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-surface border border-line hover:border-apricot transition cursor-pointer"
                 >
                   {userAvatar ? (
                     <img
@@ -158,20 +158,20 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-7 h-7 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-300 text-xs font-bold font-display">
+                    <div className="w-7 h-7 rounded-full bg-apricot-tint border border-apricot/70 flex items-center justify-center text-apricot-text text-xs font-bold font-display">
                       {userName.charAt(0).toUpperCase()}
                     </div>
                   )}
-                  <span className="text-sm font-medium text-slate-200 max-w-[110px] truncate hidden sm:inline">
+                  <span className="text-sm font-medium text-ink max-w-[110px] truncate hidden sm:inline">
                     {userName}
                   </span>
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-[#0B1120]/95 border border-white/15 rounded-2xl shadow-2xl p-2 z-50 backdrop-blur-2xl animate-in fade-in duration-150">
-                    <div className="px-3 py-2 border-b border-white/10">
-                      <p className="text-xs font-bold text-white truncate font-display">{userName}</p>
-                      <p className="text-xs text-slate-400 truncate font-mono">{userEmail}</p>
+                  <div className="absolute right-0 mt-2 w-56 bg-surface border border-line rounded-2xl shadow-md p-2 z-50 backdrop-blur-2xl animate-in fade-in duration-150">
+                    <div className="px-3 py-2 border-b border-line">
+                      <p className="text-xs font-bold text-ink truncate font-display">{userName}</p>
+                      <p className="text-xs text-muted truncate font-mono">{userEmail}</p>
                     </div>
 
                     {/* Sync Option in Blue */}
@@ -181,9 +181,9 @@ export const Header: React.FC<HeaderProps> = ({
                         setUserDropdownOpen(false);
                       }}
                       disabled={isRefreshing}
-                      className="w-full mt-1 flex items-center gap-2 px-3 py-2 text-xs font-medium text-sky-400 hover:bg-sky-500/10 rounded-xl transition cursor-pointer font-mono"
+                      className="w-full mt-1 flex items-center gap-2 px-3 py-2 text-xs font-medium text-primary hover:bg-primary-tint rounded-xl transition cursor-pointer font-mono"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-sky-400" : ""}`} />
+                      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-primary" : ""}`} />
                       <span>Sync Latest Listings</span>
                     </button>
 
@@ -192,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({
                         signOut();
                         setUserDropdownOpen(false);
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 rounded-xl transition cursor-pointer font-mono"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-blush-text hover:bg-blush-tint rounded-xl transition cursor-pointer font-mono"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>Sign Out</span>
@@ -204,19 +204,19 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/5 border border-white/10 hover:border-amber-500/40 transition cursor-pointer"
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface border border-line hover:border-apricot transition cursor-pointer"
                 >
-                  <UserCheck className="w-4 h-4 text-amber-400" />
-                  <span className="text-sm font-medium text-slate-200 max-w-[110px] truncate">
+                  <UserCheck className="w-4 h-4 text-apricot-text" />
+                  <span className="text-sm font-medium text-ink max-w-[110px] truncate">
                     {guestName}
                   </span>
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-52 bg-[#0B1120]/95 border border-white/15 rounded-2xl shadow-2xl p-2 z-50 backdrop-blur-2xl animate-in fade-in duration-150">
-                    <div className="px-3 py-2 border-b border-white/10">
-                      <p className="text-xs font-bold text-white truncate font-display">{guestName}</p>
-                      <p className="text-xs text-slate-400 font-mono">Guest Visitor</p>
+                  <div className="absolute right-0 mt-2 w-52 bg-surface border border-line rounded-2xl shadow-md p-2 z-50 backdrop-blur-2xl animate-in fade-in duration-150">
+                    <div className="px-3 py-2 border-b border-line">
+                      <p className="text-xs font-bold text-ink truncate font-display">{guestName}</p>
+                      <p className="text-xs text-muted font-mono">Guest Visitor</p>
                     </div>
 
                     {/* Sync Option in Blue */}
@@ -226,9 +226,9 @@ export const Header: React.FC<HeaderProps> = ({
                         setUserDropdownOpen(false);
                       }}
                       disabled={isRefreshing}
-                      className="w-full mt-1 flex items-center gap-2 px-3 py-2 text-xs font-medium text-sky-400 hover:bg-sky-500/10 rounded-xl transition cursor-pointer font-mono"
+                      className="w-full mt-1 flex items-center gap-2 px-3 py-2 text-xs font-medium text-primary hover:bg-primary-tint rounded-xl transition cursor-pointer font-mono"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-sky-400" : ""}`} />
+                      <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-primary" : ""}`} />
                       <span>Sync Latest Listings</span>
                     </button>
 
@@ -237,7 +237,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setAuthModalOpen(true);
                         setUserDropdownOpen(false);
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-amber-300 hover:bg-amber-500/10 rounded-xl transition cursor-pointer font-mono"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-apricot-text hover:bg-apricot-tint rounded-xl transition cursor-pointer font-mono"
                     >
                       <LogIn className="w-3.5 h-3.5" />
                       <span>Sign In / Switch</span>
@@ -247,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({
                         signOut();
                         setUserDropdownOpen(false);
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 rounded-xl transition cursor-pointer font-mono"
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-blush-text hover:bg-blush-tint rounded-xl transition cursor-pointer font-mono"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>Clear Guest</span>
@@ -258,9 +258,9 @@ export const Header: React.FC<HeaderProps> = ({
             ) : (
               <button
                 onClick={() => setAuthModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-amber-500/40 text-slate-200 text-sm font-semibold transition cursor-pointer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-line hover:border-apricot text-ink text-sm font-semibold transition cursor-pointer"
               >
-                <LogIn className="w-4 h-4 text-amber-400" />
+                <LogIn className="w-4 h-4 text-apricot-text" />
                 <span>Sign In</span>
               </button>
             )}

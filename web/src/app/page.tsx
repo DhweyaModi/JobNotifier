@@ -374,7 +374,7 @@ export default function Home() {
   }, [jobs]);
 
   return (
-    <div className="min-h-screen text-[#EDEDEF] flex flex-col font-sans selection:bg-[#5E6AD2]/35 selection:text-white">
+    <div className="min-h-screen text-ink flex flex-col font-sans selection:bg-primary/25 selection:text-ink">
       {/* Navbar Header */}
       <Header
         activeTab={activeTab}
@@ -459,7 +459,7 @@ export default function Home() {
                       <div className="w-32 h-3.5 rounded-lg skeleton-shimmer" />
                       <div className="w-16 h-3.5 rounded-lg skeleton-shimmer" />
                     </div>
-                    <div className="pt-3.5 border-t border-white/10 flex justify-between">
+                    <div className="pt-3.5 border-t border-line flex justify-between">
                       <div className="w-24 h-8 rounded-full skeleton-shimmer" />
                       <div className="w-20 h-8 rounded-full skeleton-shimmer" />
                     </div>
@@ -467,13 +467,13 @@ export default function Home() {
                 ))}
               </div>
             ) : error ? (
-              <div className="glass-panel p-8 rounded-3xl text-center max-w-lg mx-auto border border-red-500/30">
-                <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-2.5" />
-                <h3 className="text-base font-display font-bold text-slate-100 mb-1">Failed to load listings</h3>
-                <p className="text-sm text-slate-400 mb-4">{error}</p>
+              <div className="glass-panel p-8 rounded-3xl text-center max-w-lg mx-auto border border-blush">
+                <AlertCircle className="w-8 h-8 text-blush-text mx-auto mb-2.5" />
+                <h3 className="text-base font-display font-bold text-ink mb-1">Failed to load listings</h3>
+                <p className="text-sm text-muted mb-4">{error}</p>
                 <button
                   onClick={fetchJobs}
-                  className="px-5 py-2.5 rounded-full btn-purple-pill text-xs font-bold shadow-lg transition inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 rounded-full btn-purple-pill text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Try Again
@@ -481,11 +481,11 @@ export default function Home() {
               </div>
             ) : filteredJobs.length === 0 ? (
               <div className="glass-panel p-12 rounded-3xl text-center max-w-md mx-auto space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-slate-400">
+                <div className="w-12 h-12 rounded-2xl bg-surface border border-line flex items-center justify-center mx-auto text-muted">
                   <Briefcase className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-display font-bold text-slate-100">No matching opportunities found</h3>
-                <p className="text-sm text-slate-400">
+                <h3 className="text-base font-display font-bold text-ink">No matching opportunities found</h3>
+                <p className="text-sm text-muted">
                   Try adjusting your search query or selecting different region or role filters.
                 </p>
                 <button
@@ -500,7 +500,7 @@ export default function Home() {
                       sortBy: "newest",
                     })
                   }
-                  className="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white text-xs font-semibold border border-white/15 transition cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-surface hover:bg-lavender/60 text-ink hover:text-ink text-xs font-semibold border border-line transition cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -533,7 +533,7 @@ export default function Home() {
                   <div className="text-center py-8">
                     <button
                       onClick={() => setVisibleCount((prev) => prev + 48)}
-                      className="px-7 py-3 rounded-full glass-panel glass-panel-hover font-display font-bold text-slate-200 hover:text-white text-sm transition cursor-pointer"
+                      className="px-7 py-3 rounded-full glass-panel glass-panel-hover font-display font-bold text-ink hover:text-ink text-sm transition cursor-pointer"
                     >
                       Load More Listings ({filteredJobs.length - visibleCount} remaining)
                     </button>
@@ -550,7 +550,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-6 text-center text-xs text-slate-500 font-mono">
+      <footer className="border-t border-line py-6 text-center text-xs text-muted font-mono">
         <p>JobNotifier • Live Tech & AI Internship Tracker</p>
       </footer>
 
@@ -562,7 +562,7 @@ export default function Home() {
         <button
           onClick={scrollToTop}
           title="Scroll to top"
-          className="fixed bottom-6 right-6 z-50 p-3.5 rounded-full bg-[#0B1120]/90 hover:bg-[#0B1120] text-slate-300 hover:text-amber-400 border border-white/15 hover:border-amber-500/50 shadow-2xl backdrop-blur-xl transition-all cursor-pointer"
+          className="fixed bottom-6 right-6 z-50 p-3.5 rounded-full bg-surface/90 hover:bg-surface text-ink-soft hover:text-primary border border-line hover:border-apricot shadow-md backdrop-blur-xl transition-all cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

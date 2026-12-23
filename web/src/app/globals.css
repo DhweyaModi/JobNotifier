@@ -1,41 +1,56 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --bg-deep: #020203;
-    --bg-base: #050506;
-    --bg-elevated: #0a0a0c;
-    --bg-surface: rgba(255, 255, 255, 0.05);
-    --bg-surface-hover: rgba(255, 255, 255, 0.08);
-    --bg-card: rgba(15, 17, 21, 0.75);
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-hover: rgba(255, 255, 255, 0.12);
-    --border-accent: rgba(94, 106, 210, 0.30);
-    --accent-linear: #5E6AD2;
-    --accent-linear-bright: #6872D9;
-    --accent-linear-glow: rgba(94, 106, 210, 0.35);
-    --accent-bitcoin: #F7931A;
-    --accent-burnt: #EA580C;
-    --accent-gold: #FFD600;
-    --accent-indigo: #4F46E5;
-    --accent-cyan: #38BDF8;
-    --color-success: #10B981;
-    --color-danger: #EF4444;
-    --text-primary: #EDEDEF;
-    --text-muted: #8A8F98;
-    --text-subtle: rgba(255, 255, 255, 0.60);
-  }
+/* Lavender surfaces with burnt sienna actions */
+@theme {
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 
+  --color-canvas: #F4F3FA;        /* lavender alabaster */
+  --color-surface: #FFFFFF;       /* crisp ivory */
+  --color-lavender: #ECEAF6;      /* soft lavender, pill and tag fill */
+  --color-line: #E4E1EE;          /* lavender mist hairline */
+  --color-line-strong: #D3CFE2;
+  --color-ink: #1E1A2B;           /* deep plum charcoal */
+  --color-ink-soft: #3D3850;
+  --color-muted: #5F5A72;         /* dusky lavender gray */
+
+  --color-primary: #C2410C;       /* burnt sienna */
+  --color-primary-hover: #9A3412; /* deep rust */
+  --color-primary-deep: #9A3412;
+  --color-primary-tint: #EEEBFA;
+
+  --color-ochre: #D97706;         /* radar / live dot */
+  --color-apricot: #F1D3B8;       /* soft apricot hairline */
+  --color-apricot-tint: #FFEDD5;  /* featured / new badge fill */
+  --color-apricot-text: #9A3412;
+  --color-rose: #DCD6F2;          /* lilac glow */
+  --color-rose-tint: #F3F0FB;
+  --color-rose-text: #9A3412;
+  --color-sage: #BBE5C8;
+  --color-sage-strong: #15803D;
+  --color-sage-tint: #DCFCE7;     /* success */
+  --color-sage-text: #15803D;
+  --color-blush: #F5C6C6;
+  --color-blush-tint: #FEE2E2;    /* error */
+  --color-blush-text: #B91C1C;
+  --color-warning-tint: #FEF3C7;
+  --color-warning-text: #B45309;
+
+  --shadow-sm: 0 1px 2px rgba(30, 26, 43, 0.04), 0 4px 12px rgba(30, 26, 43, 0.04);
+  --shadow-md: 0 1px 2px rgba(30, 26, 43, 0.05), 0 12px 28px rgba(30, 26, 43, 0.07);
+}
+
+@layer base {
   body {
-    background-color: #050506;
-    background-image: 
-      radial-gradient(ellipse at top, #0a0a0f 0%, #050506 50%, #020203 100%),
-      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-color: #F4F3FA;
+    background-image:
+      radial-gradient(ellipse at top, #FBFAFE 0%, #F4F3FA 55%, #EEECF7 100%),
+      linear-gradient(to right, rgba(30, 26, 43, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 26, 43, 0.03) 1px, transparent 1px);
     background-size: 100% 100%, 64px 64px, 64px 64px;
     background-attachment: fixed;
-    color: #EDEDEF;
-    font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1E1A2B;
+    font-family: var(--font-outfit), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 500;
     overflow-x: hidden;
     font-size: 15px;
     line-height: 1.55;
@@ -44,17 +59,21 @@
   }
 }
 
+/* Outfit everywhere: headings a touch tighter, labels slightly open */
 .font-heading,
 .font-display {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-outfit), sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-mono {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-outfit), sans-serif;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .font-body {
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 /* Linear Tactile Noise Texture */
@@ -67,19 +86,19 @@
 .bg-grid-pattern {
   background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 26, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 26, 43, 0.04) 1px, transparent 1px);
   mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
   -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
 }
 
-/* Glass Card / Dark Matter Component */
+/* Off-white card */
 .glass-panel {
-  background: rgba(15, 17, 21, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 20px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #E4E1EE;
+  box-shadow: 0 1px 2px rgba(30, 26, 43, 0.04), 0 4px 14px rgba(30, 26, 43, 0.05);
 }
 
 .glass-panel-hover {
@@ -87,63 +106,70 @@
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(247, 147, 26, 0.5);
+  border-color: #D3CFE2;
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 14px 35px -10px rgba(0, 0, 0, 0.8), 0 0 32px -2px rgba(247, 147, 26, 0.35);
+  box-shadow: 0 2px 4px rgba(30, 26, 43, 0.04), 0 14px 30px -10px rgba(30, 26, 43, 0.14);
 }
 
-/* Job Card Yellow/Amber Halo Hover */
+/* Job card: sienna hairline on hover */
 .job-card-halo {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .job-card-halo:hover {
-  border-color: rgba(247, 147, 26, 0.6);
+  border-color: rgba(194, 65, 12, 0.45);
   transform: translateY(-3px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 36px 2px rgba(247, 147, 26, 0.4);
+  box-shadow: 0 2px 4px rgba(30, 26, 43, 0.04), 0 16px 32px -12px rgba(154, 52, 18, 0.22);
 }
 
-/* Bitcoin Orange / Gold Pill Button */
+/* Burnt sienna pill (Join Slack, Explore) */
 .btn-gold-pill {
-  background: linear-gradient(135deg, #EA580C 0%, #F7931A 60%, #FFD600 100%);
-  color: #030304;
-  font-weight: 700;
+  background: #C2410C;
+  color: #FFFFFF;
+  font-weight: 600;
   border-radius: 9999px;
-  box-shadow: 0 0 20px -3px rgba(247, 147, 26, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 2px rgba(30, 26, 43, 0.08), 0 6px 16px -8px rgba(154, 52, 18, 0.45);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-gold-pill:hover {
-  box-shadow: 0 0 30px rgba(247, 147, 26, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
-  transform: translateY(-1px) scale(1.02);
+  background: #9A3412;
+  transform: translateY(-1px);
 }
 
 .btn-gold-pill:active {
   transform: scale(0.98);
 }
 
-/* Linear Indigo Button */
-.btn-linear-primary,
-.btn-purple-pill,
-.btn-indigo-pill {
-  background: #5E6AD2;
+/* Apply and form actions share the sienna style; secondary actions are charcoal */
+.btn-purple-pill {
+  background: #C2410C;
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(94, 106, 210, 0.5), 0 4px 14px rgba(94, 106, 210, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-purple-pill:hover {
+  background: #9A3412;
+}
+
+.btn-linear-primary,
+.btn-indigo-pill {
+  background: #1E1A2B;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9999px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-linear-primary:hover,
-.btn-purple-pill:hover,
 .btn-indigo-pill:hover {
-  background: #6872D9;
-  box-shadow: 0 0 0 1px rgba(104, 114, 217, 0.7), 0 6px 22px rgba(94, 106, 210, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
-  transform: translateY(-1px) scale(1.02);
+  background: #3D3850;
 }
 
-.btn-linear-primary:active,
 .btn-purple-pill:active,
+.btn-linear-primary:active,
 .btn-indigo-pill:active {
   transform: scale(0.98);
 }
@@ -219,25 +245,25 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(15, 17, 21, 0.6) 25%,
-    rgba(30, 41, 59, 0.8) 50%,
-    rgba(15, 17, 21, 0.6) 75%
+    #ECE9F4 25%,
+    #F6F5FB 50%,
+    #ECE9F4 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
 }
 
-/* Yellow / Orange Pulse Keyframe */
+/* Ochre Pulse Keyframe */
 @keyframes yellowPulse {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 12px rgba(247, 147, 26, 0.7);
+    box-shadow: 0 0 10px rgba(217, 119, 6, 0.6);
   }
   50% {
     opacity: 0.4;
     transform: scale(0.85);
-    box-shadow: 0 0 2px rgba(247, 147, 26, 0.2);
+    box-shadow: 0 0 2px rgba(217, 119, 6, 0.15);
   }
 }
 
@@ -254,9 +280,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: #D3CFE2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(94, 106, 210, 0.6);
+  background: #9C96B4;
 }

@@ -41,6 +41,10 @@ def _parse_canadian_readme(text: str, year_label: str):
 
         date_posted = _strip_html(cells[4]) if len(cells) > 4 else ""
 
+        # Closed roles have a lock icon instead of an apply link
+        if not url:
+            continue
+
         if not role_matches(title):
             continue
 

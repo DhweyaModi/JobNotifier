@@ -229,7 +229,7 @@ def _is_junk_row(company_raw: str, title: str) -> bool:
     return False
 
 
-def parse_job_date(date_val, current_year=2026):
+def parse_job_date(date_val, current_year=None):
     """Converts raw date values into (unix_timestamp, human_display_string)."""
     from datetime import datetime, timedelta, timezone
     if not date_val:
@@ -247,6 +247,7 @@ def parse_job_date(date_val, current_year=2026):
         return 0, ""
 
     now = datetime.now(timezone.utc)
+    current_year = current_year or now.year
 
     # Relative age (e.g. 0d, 1d, 2d, 12h, 30m)
     m_rel = re.match(r"^(\d+)\s*([dhm])$", s, re.IGNORECASE)
